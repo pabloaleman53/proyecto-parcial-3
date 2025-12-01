@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visión - Tropi-Vida</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Tropi-Vida</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="mision.html">Misión</a></li>
+                    <li><a href="vision.html" class="active">Visión</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="contacto.html">Contáctanos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Nuestra Visión</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 800px; margin: 0 auto;">
+                En Tropivida, buscamos ser reconocidos como la marca mexicana líder en chocolates artesanales con esencia tropical, comprometidos con el cuidado del planeta y el bienestar de las personas. Nuestra visión es transformar la forma en que el mundo disfruta el chocolate: combinando el sabor auténtico del cacao con frutas exóticas y empaques 100% ecológicos que reflejen respeto y amor por la naturaleza. <br> <br>
+
+Queremos inspirar a nuevas generaciones de consumidores a elegir productos más responsables, donde cada bocado sea una experiencia sensorial que conecte con la tierra, la cultura y la sostenibilidad. Soñamos con expandirnos a nivel nacional e internacional, llevando el sabor tropical de México al mundo con calidad, pasión y conciencia ambiental.
+                <div class="image">
+                    
+                </div>
+            
+            </p>
+            <div class="carousel">
+  <div class="slides fade">
+    <img src="images/foto1.jpg" alt="foto 1">
+  </div>
+  <div class="slides fade">
+    <img src="images/foto2.jpg" alt="foto 2">
+  </div>
+  <div class="slides fade">
+    <img src="images/foto3.jpg" alt="foto 3">
+  </div>
+  <div class="slides fade">
+    <img src="images/foto4.jpg" alt="foto 4">
+  </div>
+  <div class="slides fade">
+    <img src="images/Copia de foto6.jpg"  alt="foto 5">
+  </div>
+
+  <!-- Controles -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+
+<!-- Puntos indicadores -->
+<div class="dots-container">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+  <span class="dot" onclick="currentSlide(5)"></span>
+</div>
+
+<script>
+let slideIndex = 0;
+let slideTimer;
+
+function showSlides() {
+  const slides = document.getElementsByClassName("slides");
+  const dots = document.getElementsByClassName("dot");
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1 }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active-dot", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active-dot";
+  slideTimer = setTimeout(showSlides, 4000); // cada 4 segundos
+}
+
+function plusSlides(n) {
+  clearTimeout(slideTimer);
+  slideIndex += n - 1;
+  showSlides();
+}
+
+function currentSlide(n) {
+  clearTimeout(slideTimer);
+  slideIndex = n - 1;
+  showSlides();
+}
+
+document.addEventListener("DOMContentLoaded", showSlides);
+</script>
+
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Tropi-Vida. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
